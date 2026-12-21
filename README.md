@@ -1,5 +1,11 @@
 # MoonTV(Branch)
 
+### EdgeOne Makers 一键部署
+
+[![使用 EdgeOne Makers 部署](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://edgeone.ai/makers/new?repository-url=https%3A%2F%2Fgithub.com%2FRiku1998%2FMoonTV-new%2Ftree%2Fedgeone)
+
+在创建页选择 Next.js，设置服务端环境变量 `PASSWORD` 作为访问密码，然后创建项目。默认使用浏览器本地存储。需要多用户和跨设备同步时，可按下文的 Upstash 部署说明配置数据库和站长账号。
+
 原项目地址https://github.com/MoonTechLab/LunaTV
 
 <div align="center">

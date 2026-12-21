@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 
 const nextConfig = {
-  output: 'standalone',
+  ...(process.env.MOONTV_EDGEONE === '1' ? {} : { output: 'standalone' }),
   eslint: {
     dirs: ['src'],
     ignoreDuringBuilds: true,
@@ -95,7 +95,8 @@ const isDockerBuild = process.env.DOCKER_ENV === 'true';
  * 本地 `next build` 仍会走 next-pwa，由 `postbuild: scripts/restore-sw.js`
  * 自动还原，无需人工 cp。
  */
-const isCloudPlatform = isCloudflarePages || isVercel || isNetlify || isDockerBuild;
+const isCloudPlatform = isCloudflarePages || isVercel || isNetlify || isDockerBuild ||
+  process.env.MOONTV_EDGEONE === '1';
 
 const withPWA = require('next-pwa')({
   dest: 'public',
