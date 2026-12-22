@@ -8,7 +8,7 @@ import { SimpleCrypto } from '@/lib/crypto';
 import { db } from '@/lib/db';
 import { CURRENT_VERSION } from '@/lib/version';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 // pako 的 gzip 是同步的，不需要 promisify
 

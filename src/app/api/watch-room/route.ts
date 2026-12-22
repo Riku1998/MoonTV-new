@@ -11,7 +11,7 @@ import {
 } from '@/lib/watch-room/types';
 
 // 与项目其余 API 保持一致：Edge runtime 下 Upstash REST 可用，无需 Node 依赖
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 const NO_STORE = { 'Cache-Control': 'no-store, no-cache, must-revalidate' };
 /** 大房间下心跳请求体必须保持很小，超限直接拒绝，避免畸形请求拖慢服务 */

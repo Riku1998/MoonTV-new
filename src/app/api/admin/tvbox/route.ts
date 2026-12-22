@@ -7,7 +7,7 @@ import { getConfig } from '@/lib/config';
 import { getStorage } from '@/lib/db';
 import { getRequestOrigin } from '@/lib/request-origin';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 function buildTvboxConfigUrl(request: NextRequest) {
   const origin = getRequestOrigin(request);

@@ -8,7 +8,7 @@ import { db } from '@/lib/db';
 import { fetchVideoDetail } from '@/lib/fetchVideoDetail';
 import { Following } from '@/lib/types';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 interface DetailResult {
   following: Following | null;

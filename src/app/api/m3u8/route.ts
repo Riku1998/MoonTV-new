@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { parseM3U8 } from '@/lib/m3u8-downloader';
 import { fetchMediaUrl, validateMediaUrl } from '@/lib/url-guard';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 /**
  * 解析M3U8文件接口
