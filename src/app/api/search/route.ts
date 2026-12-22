@@ -11,9 +11,16 @@ import {
   getConfig,
 } from '@/lib/config';
 import { searchFromApiStream } from '@/lib/downstream';
+import { canRetryViaBackup, searchViaBackup } from '@/lib/search-fallback';
 import { yellowWords } from '@/lib/yellow';
 
 export const runtime = 'nodejs';
+
+interface FailedSource {
+  name: string;
+  key: string;
+  error: string;
+}
 
 export async function GET(request: NextRequest) {
   // 检查是否为本地存储模式
@@ -58,6 +65,18 @@ export async function GET(request: NextRequest) {
   }
 
   const config = await getConfig();
+
+  const recoverSources = async (failures: FailedSource[]) => {
+    const keys = failures
+      .filter(({ key, error }) => canRetryViaBackup(key, error))
+      .map(({ key }) => key);
+    const results = await searchViaBackup(query, keys, request.signal);
+    return config.SiteConfig.DisableYellowFilter
+      ? results
+      : results.filter(
+          ({ type_name = '' }) => !yellowWords.some((word) => type_name.includes(word))
+        );
+  };
 
   // 获取用户可用的搜索源
   let apiSites = await getAvailableApiSites(authInfo?.username);
@@ -129,7 +148,11 @@ export async function GET(request: NextRequest) {
       searchSite
     );
     const aggregatedResults = results.flatMap((r) => r.siteResults);
-    const failedSources = results.filter((r) => r.failed).map((r) => r.failed);
+    const directFailures = results.flatMap(({ failed }) => (failed ? [failed] : []));
+    const recovered = await recoverSources(directFailures);
+    const recoveredKeys = new Set(recovered.map(({ source }) => source));
+    const failedSources = directFailures.filter(({ key }) => !recoveredKeys.has(key));
+    aggregatedResults.push(...recovered);
 
     if (aggregatedResults.length === 0) {
       const body = { results: [], failedSources };
@@ -181,7 +204,8 @@ export async function GET(request: NextRequest) {
   };
 
   (async () => {
-    const failedSources: { name: string; key: string; error: string }[] = [];
+    const failedSources: FailedSource[] = [];
+    const sourcesWithResults = new Set<string>();
 
     const searchSite = async (site: ApiSite) => {
       try {
@@ -216,6 +240,7 @@ export async function GET(request: NextRequest) {
             return;
           }
 
+          if (filteredResults.length > 0) sourcesWithResults.add(site.key);
           if (
             !(await safeWrite({ site: site.key, pageResults: filteredResults }))
           ) {
@@ -256,8 +281,18 @@ export async function GET(request: NextRequest) {
     // 等所有 site 跑完（受并发上限约束）
     await mapWithConcurrency(apiSites, searchConcurrency, searchSite);
 
-    if (failedSources.length > 0) {
-      await safeWrite({ failedSources });
+    if (failedSources.length > 0 && !shouldStop) {
+      const recovered = await recoverSources(
+        failedSources.filter(({ key }) => !sourcesWithResults.has(key))
+      );
+      const recoveredKeys = new Set(recovered.map(({ source }) => source));
+      for (const site of Array.from(recoveredKeys)) {
+        const pageResults = recovered.filter(({ source }) => source === site);
+        if (!(await safeWrite({ site, pageResults }))) break;
+      }
+      await safeWrite({
+        failedSources: failedSources.filter(({ key }) => !recoveredKeys.has(key)),
+      });
     }
 
     try {
