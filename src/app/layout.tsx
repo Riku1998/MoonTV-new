@@ -21,6 +21,7 @@ import { ThemeProvider } from '../components/ThemeProvider';
 import UserOnlineUpdate from '../components/UserOnlineUpdate';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 const inter = Inter({ subsets: ['latin'] });
 
