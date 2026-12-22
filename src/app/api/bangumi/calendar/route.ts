@@ -28,18 +28,20 @@ interface BangumiCalendarData {
   items: BangumiCalendarItem[];
 }
 
-function replaceImageUrl(
+function normalizeImageUrls(
   data: BangumiCalendarData[],
   imageProxy: string
 ): BangumiCalendarData[] {
-  if (!imageProxy) return data;
   return data.map((day) => ({
     ...day,
     items: (day.items || [])
       .filter((item) => item.images)
       .map((item) => {
-        const replace = (url: string) =>
-          url.replace('https://lain.bgm.tv', imageProxy);
+        const replace = (url: string | null | undefined) =>
+          url?.replace(
+            /^https?:\/\/lain\.bgm\.tv(?=\/)/i,
+            () => imageProxy || 'https://lain.bgm.tv'
+          ) || '';
         return {
           ...item,
           images: {
@@ -104,7 +106,7 @@ export async function GET() {
       // 所有上游源失败时返回空数组，避免在 edge 侧打印日志触发 lint 警告
     }
 
-    const processed = replaceImageUrl(data, imageProxy.replace(/\/+$/, ''));
+    const processed = normalizeImageUrls(data, imageProxy.replace(/\/+$/, ''));
 
     return NextResponse.json(processed, {
       headers: {
