@@ -1,58 +1,30 @@
 {
     "cache_time": 7200,
     "api_site": {
-        "索尼": {
-            "name": "索尼",
-            "api": "https://suoniapi.com/api.php/provide/vod"
-        },
-        "豪华": {
-            "name": "豪华",
-            "api": "shturl.cc/hRBu4QoyaSAGJB7OPHQqdarrh4hvy"
-        },
-        "量子资源": {
-            "name": "量子资源",
-            "api": "https://cj.lziapi.com/api.php/provide/vod"
-        },
-        "暴风": {
-            "name": "暴风",
-            "api": "https://bfzyapi.com/api.php/provide/vod"
-        },
-        "牛牛": {
-            "name": "牛牛",
-            "api": "https://api.niuniuzy.me/api.php/provide/vod/"
-        },
-        "红牛": {
-            "name": "红牛",
-            "api": "https://www.hongniuzy2.com/api.php/provide/vod"
-        },
-        "魔都": {
-            "name": "魔都",
-            "api": "shturl.cc/y3irKFFis7ql30JQvfFExJD5BEU2wKQgV"
-        },
-        "非凡": {
-            "name": "非凡",
-            "api": "shturl.cc/JkmQ2/api.php/provide/vod",
-            "detail": "shturl.cc/JkmQ2"
-        },
-        "IK": {
-            "name": "IK",
-            "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/"
-        },
         "dyttzy": {
-            "api": "shturl.cc/mEL6k9lFaMUKBwRQaNJVKUShEaF3NVupQjcT",
+            "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
             "name": "电影天堂",
-            "detail": "shturl.cc/zmBKmrwFXFAl9DLc"
+            "detail": "http://caiji.dyttzyapi.com"
         },
         "ruyi": {
-            "api": "shturl.cc/50AA2dTyoD36HZqHqZc7jKMYC5PhcAL",
+            "api": "http://cj.rycjapi.com/api.php/provide/vod",
             "name": "如意资源"
+        },
+        "bfzy": {
+            "api": "https://bfzyapi.com/api.php/provide/vod",
+            "name": "暴风资源"
         },
         "tyyszy": {
             "api": "https://tyyszy.com/api.php/provide/vod",
             "name": "天涯资源"
         },
+        "ffzy": {
+            "api": "http://ffzy5.tv/api.php/provide/vod",
+            "name": "非凡影视",
+            "detail": "http://ffzy5.tv"
+        },
         "zy360": {
-            "api": "shturl.cc/5TTLY9r8EiIfwW24yAmM0kV1gdM",
+            "api": "https://360zy.com/api.php/provide/vod",
             "name": "360资源"
         },
         "maotaizy": {
@@ -69,12 +41,16 @@
             "detail": "https://jszyapi.com"
         },
         "dbzy": {
-            "api": "shturl.cc/t3uc8zKJ2rDXOc7oEKqLRvwrf",
+            "api": "https://dbzy.tv/api.php/provide/vod",
             "name": "豆瓣资源"
         },
         "mozhua": {
-            "api": "shturl.cc/Qzyp3iUz84blEarYXr1nwmagd8YmVF",
+            "api": "https://mozhuazy.com/api.php/provide/vod",
             "name": "魔爪资源"
+        },
+        "mdzy": {
+            "api": "https://www.mdzyapi.com/api.php/provide/vod",
+            "name": "魔都资源"
         },
         "zuid": {
             "api": "https://api.zuidapi.com/api.php/provide/vod",
@@ -89,12 +65,16 @@
             "name": "无尽资源"
         },
         "wwzy": {
-            "api": "shturl.cc/veUHfZ7KyBoKVLIjol1nNqNwx",
+            "api": "https://wwzy.tv/api.php/provide/vod",
             "name": "旺旺短剧"
         },
         "ikun": {
             "api": "https://ikunzyapi.com/api.php/provide/vod",
             "name": "iKun资源"
+        },
+        "lzi": {
+            "api": "https://cj.lziapi.com/api.php/provide/vod",
+            "name": "量子资源"
         },
         "bdzy": {
             "api": "https://api.apibdzy.com/api.php/provide/vod",
