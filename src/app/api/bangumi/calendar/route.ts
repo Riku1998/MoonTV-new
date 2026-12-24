@@ -40,7 +40,7 @@ function normalizeImageUrls(
         const replace = (url: string | null | undefined) =>
           url?.replace(
             /^https?:\/\/lain\.bgm\.tv(?=\/)/i,
-            () => imageProxy || 'https://lain.bgm.tv'
+            () => imageProxy || 'https://moon.riku1998.cn/api/image-proxy?url=https%3A%2F%2Flain.bgm.tv'
           ) || '';
         return {
           ...item,
